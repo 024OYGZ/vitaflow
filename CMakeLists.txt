@@ -45,10 +45,13 @@ target_link_libraries(${PROJECT_NAME}
   SceGxm_stub
   SceSysmodule_stub
   SceCommonDialog_stub
+  SceAppMgr_stub
+  SceSharedFb_stub
   ScePower_stub
   ScePgf_stub
   ScePvf_stub
   freetype
+  bz2
   png
   jpeg
   z
