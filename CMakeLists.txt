@@ -15,7 +15,7 @@ set(VITA_APP_NAME "VitaFlow")
 set(VITA_TITLEID  "VFLW00001")
 set(VITA_VERSION  "01.00")
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,-q -Wall -O3 -std=gnu99 -fno-strict-aliasing")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,-q -Wall -Wno-format-truncation -O3 -std=gnu99 -fno-strict-aliasing")
 
 # third-party single-header decoders must be present (run get_libs.sh first)
 foreach(f minimp3.h minimp3_ex.h dr_flac.h stb_vorbis.c)
@@ -28,7 +28,9 @@ add_executable(${PROJECT_NAME}
   src/main.c
   src/player.c
   src/meta.c
-  src/impl.c
+  src/impl_mp3.c
+  src/impl_flac.c
+  src/impl_vorbis.c
 )
 
 target_link_libraries(${PROJECT_NAME}

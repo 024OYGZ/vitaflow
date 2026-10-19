@@ -114,10 +114,10 @@ cmake --build build
 | `Missing src/third_party/...` | Не запущен `get_libs.sh` / `get_libs.ps1`. |
 | `undefined reference to BZ2_...` или `Brotli...` при линковке | В `CMakeLists.txt` в `target_link_libraries` перед `freetype` добавьте `bz2 brotlidec brotlicommon`. |
 | `fatal error: vita2d.h` | В SDK не установлены пакеты: выполните `vdpm vita2d` (или `./install-all.sh`). |
-| Ошибка про `sys/mman.h` / `alloca.h` в декодерах | Пришлите лог: это правится одной строкой в `impl.c`. |
+| Ошибка про `sys/mman.h` / `alloca.h` в декодерах | Пришлите лог: это правится одной строкой в `src/impl_*.c`. |
 | Нет шрифта / нет кириллицы | Положите любой `.ttf` в `assets/font.ttf` и пересоберите. |
 | Вылет при запуске | Попробуйте убрать `assets/font.ttf` (проверка, не из-за шрифта ли) и пересобрать. |
-| Тормозит MP3 | В `player.c` и `impl.c` уберите `#define MINIMP3_NO_SIMD`, включится NEON. |
+| Тормозит MP3 | В `player.c` и `impl_mp3.c` уберите `#define MINIMP3_NO_SIMD`, включится NEON. |
 
 ## 6. Структура проекта
 
@@ -125,7 +125,7 @@ cmake --build build
 src/main.c      интерфейс, экраны, ввод, библиотека, конфиг
 src/player.c    аудиодвижок: декодеры, аудиопоток, эквалайзер
 src/meta.c      теги и обложки (ID3v2, FLAC)
-src/impl.c      реализация minimp3 / dr_flac / stb_vorbis
+src/impl_*.c    реализации minimp3 / dr_flac / stb_vorbis (в разных файлах из-за конфликта имён)
 CMakeLists.txt  сборка и упаковка в .vpk
 get_libs.sh     скачивает декодеры и шрифт
 ```
