@@ -1,0 +1,25 @@
+name: Build VPK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download decoders and font
+        run: bash get_libs.sh
+
+      - name: Build with VitaSDK
+        run: |
+          docker run --rm -v "$PWD":/src -w /src vitasdk/vitasdk:latest \
+            bash -c "cmake -S . -B build && cmake --build build -j2"
+
+      - name: Upload VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VitaFlow-vpk
+          path: build/VitaFlow.vpk
