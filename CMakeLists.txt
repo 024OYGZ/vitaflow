@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.13)
 
 if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
   if(DEFINED ENV{VITASDK})
@@ -9,20 +9,22 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
 endif()
 
 project(VitaFlow C)
-include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+include("$ENV{VITASDK}/share/vita.cmake")
 
 set(VITA_APP_NAME "VitaFlow")
 set(VITA_TITLEID  "VFLW00001")
 set(VITA_VERSION  "01.00")
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,-q -Wall -Wno-format-truncation -O3 -std=gnu99 -fno-strict-aliasing")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wno-format-truncation -O3 -std=gnu99 -fno-strict-aliasing")
 
-# third-party single-header decoders must be present (run get_libs.sh first)
 foreach(f minimp3.h minimp3_ex.h dr_flac.h stb_vorbis.c)
   if(NOT EXISTS "${CMAKE_SOURCE_DIR}/src/third_party/${f}")
     message(FATAL_ERROR "Missing src/third_party/${f}. Run ./get_libs.sh (or get_libs.ps1 on Windows) first.")
   endif()
 endforeach()
+
+set_source_files_properties(src/impl_vorbis.c PROPERTIES
+  COMPILE_OPTIONS "-Wno-maybe-uninitialized")
 
 add_executable(${PROJECT_NAME}
   src/main.c
@@ -32,6 +34,8 @@ add_executable(${PROJECT_NAME}
   src/impl_flac.c
   src/impl_vorbis.c
 )
+
+target_link_options(${PROJECT_NAME} PRIVATE -Wl,-q)
 
 target_link_libraries(${PROJECT_NAME}
   vita2d
@@ -46,7 +50,6 @@ target_link_libraries(${PROJECT_NAME}
   SceSysmodule_stub
   SceCommonDialog_stub
   SceAppMgr_stub
-  SceSharedFb
   ScePower_stub
   ScePgf_stub
   ScePvf_stub
@@ -59,7 +62,6 @@ target_link_libraries(${PROJECT_NAME}
   c
 )
 
-# optional TTF font (Unicode / Cyrillic support). If assets/font.ttf exists it is bundled.
 set(EXTRA_FILES "")
 if(EXISTS "${CMAKE_SOURCE_DIR}/assets/font.ttf")
   list(APPEND EXTRA_FILES assets/font.ttf font.ttf)
