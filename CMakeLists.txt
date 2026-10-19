@@ -46,7 +46,7 @@ target_link_libraries(${PROJECT_NAME}
   SceSysmodule_stub
   SceCommonDialog_stub
   SceAppMgr_stub
-  SceSharedFb_stub
+  SceSharedFb
   ScePower_stub
   ScePgf_stub
   ScePvf_stub
