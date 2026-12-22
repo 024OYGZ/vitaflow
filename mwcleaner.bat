@@ -1,4 +1,5 @@
 @echo off
+chcp 866
 title Loading
 color 0a
 cls
